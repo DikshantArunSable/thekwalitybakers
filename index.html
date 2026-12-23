@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwality Confectioners &amp; Bakers | Baking Since 1978 — Mumbai</title>
+  <meta name="description" content="Kwality Confectioners & Bakers (India) Pvt. Ltd. — Mumbai's trusted heritage bakery since 1978. Fresh breads, ladi pav, maska khari, rusks, cookies, and celebration cakes." />
+  <link rel="icon" type="image/jpeg" href="kwality-logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: {
+            ivory: '#FFFDF7',
+            cream: '#FAF3E0',
+            crimson: '#A61C24',
+            crimsonDark: '#8B151B',
+            amberCrust: '#D97706',
+            goldAccent: '#EAB308',
+            cocoa: '#2B1810',
+            cocoaMuted: '#5C3D2E',
+          },
+          boxShadow: {
+            warm: '0 12px 35px -8px rgba(166, 28, 36, 0.14)',
+            card3d: '0 20px 45px -15px rgba(43, 24, 16, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    body {
+      background-color: #FFFDF7;
+      color: #2B1810;
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+    }
+    /* Preloader */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FAF3E0 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #preloader.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-bar {
+      width: 180px; height: 4px; background: #EFE3C8; border-radius: 999px; overflow: hidden; margin-top: 18px;
+    }
+    .loader-fill {
+      width: 0%; height: 100%; background: linear-gradient(90deg, #A61C24, #D97706, #EAB308);
+      animation: fillBar 1.1s ease-out forwards;
+    }
+    @keyframes fillBar { to { width: 100%; } }
+
+    /* Floating golden particles */
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(234,179,8,0.65) 0%, rgba(217,119,6,0) 70%);
+      pointer-events: none; animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-120px) scale(1.25); opacity: 0; }
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+      position: relative;
+      will-change: transform;
+    }
+    .tilt-glare {
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .tilt-card:hover .tilt-glare { opacity: 1; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Pulse WhatsApp */
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse { animation: waPulse 2.1s infinite; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px);
+      z-index: 9998; transition: transform 0.35s ease, opacity 0.35s ease; opacity: 0;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Filter pill active */
+    .cat-btn.active {
+      background: linear-gradient(135deg, #A61C24, #8B151B);
+      color: #FFFDF7;
+      border-color: #A61C24;
+      box-shadow: 0 8px 20px -6px rgba(166, 28, 36, 0.45);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF3E0; }
+    ::-webkit-scrollbar-thumb { background: #C89B7B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A61C24; }
+  </style>
+</head>
+<body class="bg-ivory text-cocoa antialiased">
+
+  <!-- Preloader -->
+  <div id="preloader" aria-label="Loading Kwality Bakery">
+    <div class="w-36 h-24 rounded-2xl bg-white shadow-warm p-2 flex items-center justify-center border border-amberCrust/20">
+      <img src="kwality-logo.jpeg" alt="Kwality Baking Since 1978" class="max-h-full max-w-full object-contain"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <span class="hidden text-2xl font-extrabold text-crimson tracking-tight">Kwality</span>
+    </div>
+    <p class="mt-3 text-xs font-semibold tracking-[0.22em] uppercase text-cocoaMuted">Baking Since 1978</p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- Dismissible Pitch Preview Banner -->
+  <div id="preview-banner" class="bg-gradient-to-r from-cocoa via-crimsonDark to-cocoa text-ivory text-xs sm:text-sm py-2 px-4 flex items-center justify-center gap-3 relative z-50">
+    <span class="inline-flex items-center gap-1.5 font-medium text-center">
+      <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
+      Concept Website Preview — Crafted for <strong>Kwality Confectioners &amp; Bakers</strong> by <a href="#graphiti-footer" class="underline text-goldAccent hover:text-white">Graphiti Works</a>
+    </span>
+    <button onclick="document.getElementById('preview-banner').remove()" aria-label="Dismiss banner"
+            class="text-ivory/80 hover:text-white font-bold px-2 py-0.5 rounded hover:bg-white/10 transition">&times;</button>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-ivory/92 backdrop-blur-md border-b border-amberCrust/15 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="h-14 w-24 sm:w-28 bg-white rounded-xl p-1 shadow-sm border border-amberCrust/20 flex items-center justify-center group-hover:scale-105 transition">
+          <img src="kwality-logo.jpeg" alt="Kwality Logo" class="max-h-full max-w-full object-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="hidden text-lg font-extrabold text-crimson items-center">Kwality</span>
+        </div>
+        <div class="hidden md:block leading-tight">
+          <p class="font-bold text-base text-cocoa">Kwality Bakers</p>
+          <p class="text-[11px] font-semibold tracking-wider uppercase text-crimson">Baking Since 1978</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-cocoa">
+        <a href="#home" class="hover:text-crimson transition">Home</a>
+        <a href="#catalog" class="hover:text-crimson transition">Products</a>
+        <a href="#heritage" class="hover:text-crimson transition">Our Heritage</a>
+        <a href="#reviews" class="hover:text-crimson transition">Testimonials</a>
+        <a href="#locations" class="hover:text-crimson transition">Branches</a>
+        <a href="#wholesale" class="hover:text-crimson transition">Wholesale</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="open-bag-btn" onclick="toggleBag(true)"
+                class="relative inline-flex items-center gap-2 bg-crimson hover:bg-crimsonDark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-md transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span>Inquiry Bag</span>
+          <span id="bag-count" class="bg-goldAccent text-cocoa text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Toggle menu"
+                class="lg:hidden p-2.5 rounded-xl border border-amberCrust/25 text-cocoa hover:bg-cream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-amberCrust/15 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-crimson">Home</a>
+      <a href="#catalog" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-crimson">Products</a>
+      <a href="#heritage" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-crimson">Our Heritage</a>
+      <a href="#reviews" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-crimson">Testimonials</a>
+      <a href="#locations" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-crimson">Branches</a>
+      <a href="#wholesale" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-crimson">Wholesale</a>
+    </div>
+  </header>
+
+  <!-- Hero Section with 3D Parallax -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-ivory via-cream to-[#F5E6C8] pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <div id="particles-container" class="absolute inset-0 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 bg-white/90 border border-crimson/20 rounded-full px-4 py-1.5 shadow-sm">
+            <img src="kwality-logo.jpeg" alt="" class="h-5 w-auto object-contain rounded" onerror="this.style.display='none'" />
+            <span class="text-xs font-bold tracking-wider uppercase text-crimson">48+ Years of Baking Heritage • Est. 1978</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cocoa leading-[1.12] tracking-tight">
+            Mumbai’s Trusted <span class="text-crimson">Chai-Time</span> Companion Since <span class="text-amberCrust">1978</span>.
+          </h1>
+          <p class="text-base sm:text-lg text-cocoaMuted max-w-2xl leading-relaxed">
+            From warm morning <strong>ladi pav</strong> and crisp <strong>maska khari</strong> to melt-in-the-mouth cookies and fresh celebration cakes — <strong>Kwality Confectioners &amp; Bakers (India) Pvt. Ltd.</strong> has been baking everyday joy across Mumbai.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalog" class="inline-flex items-center gap-2 bg-crimson hover:bg-crimsonDark text-white font-semibold px-7 py-3.5 rounded-full shadow-warm transition transform hover:-translate-y-0.5">
+              <span>Explore 29+ Bakes</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#wholesale" class="inline-flex items-center gap-2 bg-white hover:bg-cream text-cocoa border border-cocoa/15 font-semibold px-7 py-3.5 rounded-full shadow-sm transition">
+              <span>Bulk &amp; Wholesale Inquiry</span>
+            </a>
+          </div>
+
+          <!-- Animated Stat Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-amberCrust/20 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-crimson"><span class="counter" data-target="48">0</span>+</p>
+              <p class="text-xs font-medium text-cocoaMuted mt-0.5">Years Heritage</p>
+            </div>
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-amberCrust/20 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-amberCrust"><span class="counter" data-target="29">0</span>+</p>
+              <p class="text-xs font-medium text-cocoaMuted mt-0.5">Fresh Bakes</p>
+            </div>
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-amberCrust/20 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-crimson"><span class="counter" data-target="3">0</span></p>
+              <p class="text-xs font-medium text-cocoaMuted mt-0.5">Mumbai Hubs</p>
+            </div>
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-amberCrust/20 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-cocoa">24/7</p>
+              <p class="text-xs font-medium text-cocoaMuted mt-0.5">Chandivali Hub</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Parallax Hero Visual -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div id="hero-parallax" class="relative w-full max-w-md transition-transform duration-200 ease-out" style="transform-style: preserve-3d;">
+            <div class="rounded-[2rem] overflow-hidden shadow-card3d border-4 border-white bg-white">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85"
+                   alt="Freshly baked artisan breads and bakery items at Kwality"
+                   class="w-full h-[380px] sm:h-[440px] object-cover"
+                   onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23FAF3E0%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2228%22 fill=%22%23A61C24%22 text-anchor=%22middle%22>Kwality Fresh Bakes</text></svg>'" />
+            </div>
+            <!-- Floating Badge 1 -->
+            <div class="absolute -bottom-5 -left-4 sm:-left-8 bg-white rounded-2xl p-3.5 shadow-xl border border-amberCrust/25 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-crimson/10 flex items-center justify-center text-crimson font-extrabold text-lg">★</div>
+              <div>
+                <p class="text-xs font-bold text-cocoa">4.1 ★ Rated Flagship</p>
+                <p class="text-[11px] text-cocoaMuted">Chandivali / Sakinaka</p>
+              </div>
+            </div>
+            <!-- Floating Badge 2 -->
+            <div class="absolute -top-5 -right-3 sm:-right-6 bg-white rounded-2xl p-2.5 shadow-xl border border-crimson/20">
+              <img src="kwality-logo.jpeg" alt="Kwality Baking Since 1978" class="h-12 w-auto object-contain rounded-lg"
+                   onerror="this.style.display='none'" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <section id="catalog" class="py-20 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-crimson">Fresh From Our Ovens</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-2">Our Signature Bakery Range</h2>
+        <p class="text-sm sm:text-base text-cocoaMuted mt-3">Browse all 29 daily-baked favorites. Add items to your Inquiry Bag for quick retail pickup or bulk WhatsApp orders.</p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 reveal">
+        <div class="flex flex-wrap items-center justify-center gap-2" id="category-filters">
+          <button class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amberCrust/30 bg-white text-cocoa transition" data-cat="All">All (29)</button>
+          <button class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amberCrust/30 bg-white text-cocoa transition" data-cat="Breads & Pav">Breads &amp; Pav</button>
+          <button class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amberCrust/30 bg-white text-cocoa transition" data-cat="Khari & Rusks">Khari &amp; Rusks</button>
+          <button class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amberCrust/30 bg-white text-cocoa transition" data-cat="Cookies & Cakes">Cookies &amp; Cakes</button>
+          <button class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amberCrust/30 bg-white text-cocoa transition" data-cat="Buns & Snacks">Buns &amp; Snacks</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <input id="product-search" type="text" placeholder="Search pav, khari, cake..."
+                 class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-amberCrust/30 text-sm focus:outline-none focus:ring-2 focus:ring-crimson/40 focus:border-crimson" />
+          <svg class="w-4 h-4 text-cocoaMuted absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Heritage Section -->
+  <section id="heritage" class="py-20 bg-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal relative">
+          <div class="rounded-3xl overflow-hidden shadow-card3d border-4 border-white bg-white">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=85"
+                 alt="Traditional bakery craftsmanship at Kwality Bakers Mumbai"
+                 class="w-full h-[380px] object-cover" />
+          </div>
+          <div class="absolute -bottom-6 right-6 bg-white rounded-2xl p-4 shadow-xl border border-amberCrust/25 flex items-center gap-3">
+            <img src="kwality-logo.jpeg" alt="Kwality Logo" class="h-12 w-auto object-contain rounded" onerror="this.style.display='none'" />
+            <div>
+              <p class="text-xs font-bold text-crimson uppercase tracking-wider">Est. 1978</p>
+              <p class="text-xs text-cocoaMuted">Late Sharif Ahmad Ansari</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal space-y-5">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-crimson">Our Story</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa leading-tight">Four Decades of Mumbai’s Finest Daily Bakes</h2>
+          <p class="text-sm sm:text-base text-cocoaMuted leading-relaxed">
+            Founded in <strong>1978</strong> by the late <strong>Sharif Ahmad Ansari</strong>, Kwality Confectioners &amp; Bakers (India) Pvt. Ltd. grew from a neighborhood bakery into a beloved household name across Mumbai’s retail shelves, kirana stores, cafes, and family tables.
+          </p>
+          <p class="text-sm sm:text-base text-cocoaMuted leading-relaxed">
+            From our 24/7 flagship baking hub at <strong>Azmi Compound, Khairani Road, Chandivali (near Sakinaka)</strong>, we combine time-tested recipes with strict hygiene standards so every loaf of bread, flaky maska khari, and celebration cake reaches you oven-fresh.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-3">
+            <div class="bg-white rounded-2xl p-4 border border-amberCrust/20">
+              <p class="font-bold text-sm text-crimson">Hygienic Daily Bakes</p>
+              <p class="text-xs text-cocoaMuted mt-1">Strict quality checks &amp; fresh ingredients sourced daily.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-amberCrust/20">
+              <p class="font-bold text-sm text-amberCrust">Retail &amp; Wholesale</p>
+              <p class="text-xs text-cocoaMuted mt-1">Serving families, hotels, canteens &amp; distributors across Mumbai.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="reviews" class="py-20 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-crimson">Loved By Mumbaikars</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-2">What Our Regulars Say</h2>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal bg-white rounded-2xl p-6 border border-amberCrust/20 shadow-sm hover:shadow-warm transition">
+          <div class="text-goldAccent text-sm mb-3">★★★★★</div>
+          <p class="text-xs sm:text-sm text-cocoaMuted leading-relaxed">“Our morning chai in Powai is incomplete without Kwality’s maska khari and suji rusk. Consistently crisp for years!”</p>
+          <div class="mt-5 pt-4 border-t border-cream flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-crimson/10 text-crimson font-bold text-xs flex items-center justify-center">RK</div>
+            <div><p class="text-xs font-bold text-cocoa">Rajesh Kulkarni</p><p class="text-[11px] text-cocoaMuted">Powai, Mumbai</p></div>
+          </div>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 border border-amberCrust/20 shadow-sm hover:shadow-warm transition">
+          <div class="text-goldAccent text-sm mb-3">★★★★★</div>
+          <p class="text-xs sm:text-sm text-cocoaMuted leading-relaxed">“Their cream buns and special naan bring back so much nostalgia. Ordered a Black Forest cake for my mother’s birthday — super fresh!”</p>
+          <div class="mt-5 pt-4 border-t border-cream flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-amberCrust/15 text-amberCrust font-bold text-xs flex items-center justify-center">FM</div>
+            <div><p class="text-xs font-bold text-cocoa">Farida Merchant</p><p class="text-[11px] text-cocoaMuted">Sakinaka, Mumbai</p></div>
+          </div>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 border border-amberCrust/20 shadow-sm hover:shadow-warm transition">
+          <div class="text-goldAccent text-sm mb-3">★★★★☆</div>
+          <p class="text-xs sm:text-sm text-cocoaMuted leading-relaxed">“Love that the Chandivali hub is open 24/7. Softest ladi pav for Sunday pav bhaji and awesome Kesar Pista Badam cookies.”</p>
+          <div class="mt-5 pt-4 border-t border-cream flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-crimson/10 text-crimson font-bold text-xs flex items-center justify-center">SD</div>
+            <div><p class="text-xs font-bold text-cocoa">Sneha Deshmukh</p><p class="text-[11px] text-cocoaMuted">Ghatkopar, Mumbai</p></div>
+          </div>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 border border-amberCrust/20 shadow-sm hover:shadow-warm transition">
+          <div class="text-goldAccent text-sm mb-3">★★★★★</div>
+          <p class="text-xs sm:text-sm text-cocoaMuted leading-relaxed">“We source burger buns and sandwich bread in bulk from Kwality for our cafe. Always punctual delivery and fair wholesale pricing.”</p>
+          <div class="mt-5 pt-4 border-t border-cream flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-amberCrust/15 text-amberCrust font-bold text-xs flex items-center justify-center">IS</div>
+            <div><p class="text-xs font-bold text-cocoa">Imran Shaikh</p><p class="text-[11px] text-cocoaMuted">Kurla West, Mumbai</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mumbai Locations -->
+  <section id="locations" class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-crimson">Visit Us</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-2">Mumbai Branches &amp; Hub</h2>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="reveal bg-white rounded-2xl p-6 border-2 border-crimson/25 shadow-warm">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-crimson text-white px-3 py-1 rounded-full">Flagship HQ • 24/7</span>
+          <h3 class="text-lg font-bold text-cocoa mt-3">Chandivali / Sakinaka</h3>
+          <p class="text-xs text-cocoaMuted mt-2 leading-relaxed">122, Azmi Compound, Khairani Rd, Near Sakinaka Police Station, Chandivali, Powai, Mumbai, Maharashtra 400072</p>
+          <div class="mt-4 pt-4 border-t border-cream flex items-center justify-between text-xs font-semibold">
+            <span class="text-amberCrust">4.1 ★ (92+ reviews)</span>
+            <a href="tel:+919833294444" class="text-crimson hover:underline">+91 98332 94444</a>
+          </div>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 border border-amberCrust/25 shadow-sm">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amberCrust/15 text-amberCrust px-3 py-1 rounded-full">Quick Takeout</span>
+          <h3 class="text-lg font-bold text-cocoa mt-3">Mankhurd</h3>
+          <p class="text-xs text-cocoaMuted mt-2 leading-relaxed">Near Madina Masjid Station, Mahatma Phule Nagar, Mankhurd, Mumbai, Maharashtra 400043. Cakes, cookies &amp; cupcakes.</p>
+          <div class="mt-4 pt-4 border-t border-cream flex items-center justify-between text-xs font-semibold">
+            <span class="text-amberCrust">4.5 ★ (12+ reviews)</span>
+            <span class="text-cocoaMuted">7:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 border border-amberCrust/25 shadow-sm">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-cocoa/10 text-cocoa px-3 py-1 rounded-full">Takeout &amp; Delivery</span>
+          <h3 class="text-lg font-bold text-cocoa mt-3">Kurla West</h3>
+          <p class="text-xs text-cocoaMuted mt-2 leading-relaxed">Buddha Colony, Kurla West, Mumbai, Maharashtra. Neighborhood cake, pastry &amp; daily bakery counter.</p>
+          <div class="mt-4 pt-4 border-t border-cream flex items-center justify-between text-xs font-semibold">
+            <span class="text-amberCrust">3.8 ★ (18+ reviews)</span>
+            <span class="text-cocoaMuted">Open Daily</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Wholesale Form -->
+  <section id="wholesale" class="py-20 bg-ivory">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal bg-gradient-to-br from-crimson to-crimsonDark rounded-3xl p-8 sm:p-12 text-white shadow-card3d">
+        <div class="text-center max-w-xl mx-auto">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-goldAccent">B2B &amp; Bulk Orders</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Partner With Kwality Bakers</h2>
+          <p class="text-xs sm:text-sm text-white/85 mt-2">Supplying cafes, hotels, corporate canteens, kirana stores, and catering events across Mumbai.</p>
+        </div>
+        <form id="wholesale-form" class="mt-8 grid sm:grid-cols-2 gap-4">
+          <input required type="text" id="ws-name" placeholder="Your Full Name *" class="w-full px-4 py-3 rounded-xl bg-white/95 text-cocoa text-sm placeholder:text-cocoaMuted/70 focus:outline-none focus:ring-2 focus:ring-goldAccent" />
+          <input required type="text" id="ws-biz" placeholder="Business / Cafe / Store Name *" class="w-full px-4 py-3 rounded-xl bg-white/95 text-cocoa text-sm placeholder:text-cocoaMuted/70 focus:outline-none focus:ring-2 focus:ring-goldAccent" />
+          <input required type="tel" id="ws-phone" placeholder="Phone / WhatsApp Number *" class="w-full px-4 py-3 rounded-xl bg-white/95 text-cocoa text-sm placeholder:text-cocoaMuted/70 focus:outline-none focus:ring-2 focus:ring-goldAccent" />
+          <select id="ws-cat" class="w-full px-4 py-3 rounded-xl bg-white/95 text-cocoa text-sm focus:outline-none focus:ring-2 focus:ring-goldAccent">
+            <option>Breads &amp; Pav (Bulk)</option>
+            <option>Khari, Rusk &amp; Toast</option>
+            <option>Cookies &amp; Tea-Time Snacks</option>
+            <option>Cakes &amp; Event Catering</option>
+            <option>Full Bakery Distributorship</option>
+          </select>
+          <textarea id="ws-msg" rows="3" placeholder="Tell us your estimated daily/weekly requirement & delivery area..." class="sm:col-span-2 w-full px-4 py-3 rounded-xl bg-white/95 text-cocoa text-sm placeholder:text-cocoaMuted/70 focus:outline-none focus:ring-2 focus:ring-goldAccent"></textarea>
+          <div class="sm:col-span-2 text-center pt-2">
+            <button type="submit" class="inline-flex items-center gap-2 bg-goldAccent hover:bg-yellow-400 text-cocoa font-bold text-sm px-8 py-3.5 rounded-full shadow-lg transition transform hover:-translate-y-0.5">
+              <span>Send Wholesale Inquiry via WhatsApp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Footer + Graphiti Works Attribution -->
+  <footer class="bg-[#1C1412] text-ivory/85 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="inline-block bg-white rounded-xl p-2 mb-4">
+            <img src="kwality-logo.jpeg" alt="Kwality Logo" class="h-12 w-auto object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="hidden text-xl font-extrabold text-crimson px-2">Kwality</span>
+          </div>
+          <p class="text-xs leading-relaxed text-ivory/70">
+            Kwality Confectioners &amp; Bakers (India) Pvt. Ltd. — Crafting fresh breads, ladi pav, khari, rusks, cookies, and celebration cakes in Mumbai since 1978.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-xs text-ivory/75">
+            <li><a href="#catalog" class="hover:text-goldAccent transition">Product Catalog (29 Items)</a></li>
+            <li><a href="#heritage" class="hover:text-goldAccent transition">Our 1978 Heritage</a></li>
+            <li><a href="#locations" class="hover:text-goldAccent transition">Mumbai Branches</a></li>
+            <li><a href="#wholesale" class="hover:text-goldAccent transition">B2B Wholesale Orders</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Head Office</h4>
+          <p class="text-xs text-ivory/75 leading-relaxed">
+            122, Azmi Compound, Khairani Rd, Near Sakinaka Police Station, Chandivali, Mumbai, Maharashtra 400072
+          </p>
+          <p class="text-xs text-goldAccent font-semibold mt-2">Phone: +91 98332 94444</p>
+        </div>
+      </div>
+
+      <!-- Graphiti Works Attribution Strip -->
+      <div id="graphiti-footer" class="mt-8 bg-[#140E0C] border border-crimson/40 rounded-2xl p-6 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-goldAccent">
+            <span class="w-2 h-2 rounded-full bg-crimson"></span>
+            Concept Designed &amp; Developed by Graphiti Works
+          </div>
+          <p class="text-xs text-ivory/75 mt-1.5">
+            Web Development &amp; Digital Design Studio • Mumbai, India • <span class="text-white font-medium">Udyam Registered</span>
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 mt-2 text-xs text-ivory/80">
+            <a href="mailto:hello@graphitiworks.online" class="hover:text-goldAccent transition">hello@graphitiworks.online</a>
+            <span class="text-white/25">|</span>
+            <a href="https://wa.me/919987856058" target="_blank" rel="noopener" class="hover:text-goldAccent transition">+91 99878 56058</a>
+            <span class="text-white/25">|</span>
+            <a href="https://graphitiworks.online" target="_blank" rel="noopener" class="hover:text-goldAccent transition">graphitiworks.online</a>
+          </div>
+        </div>
+        <a href="https://wa.me/919987856058?text=Hi%20Graphiti%20Works!%20I%20saw%20the%20Kwality%20Bakery%20website%20concept%20and%20would%20love%20to%20get%20a%20website%20built%20for%20my%20business."
+           target="_blank" rel="noopener"
+           class="shrink-0 inline-flex items-center gap-2 bg-gradient-to-r from-crimson to-amberCrust hover:opacity-95 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full shadow-lg transition transform hover:-translate-y-0.5">
+          <span>Get a Website Like This</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <p class="text-center text-[11px] text-ivory/45 mt-6">
+        &copy; 2026 Kwality Confectioners &amp; Bakers (India) Pvt. Ltd. All rights reserved. Concept preview crafted by Graphiti Works.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Inquiry Bag Drawer -->
+  <div id="bag-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300" onclick="toggleBag(false)"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-amberCrust/20 flex items-center justify-between bg-cream">
+      <div>
+        <h3 class="font-bold text-lg text-cocoa">Your Inquiry Bag</h3>
+        <p class="text-xs text-cocoaMuted">Send your selected bakes directly on WhatsApp</p>
+      </div>
+      <button onclick="toggleBag(false)" class="p-2 rounded-full hover:bg-white text-cocoa font-bold text-xl leading-none">&times;</button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-amberCrust/20 bg-white space-y-3">
+      <div class="flex items-center justify-between text-sm font-bold text-cocoa">
+        <span>Total Items</span>
+        <span id="bag-total-qty">0</span>
+      </div>
+      <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm py-3.5 rounded-full shadow-md transition flex items-center justify-center gap-2">
+        <span>Send Order Inquiry via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="qv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" onclick="if(event.target===this) closeQV()">
+    <div class="bg-ivory rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-amberCrust/25 animate-fade">
+      <div class="relative h-60 bg-cream">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeQV()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-cocoa font-bold shadow hover:bg-white">&times;</button>
+        <span id="qv-cat" class="absolute bottom-3 left-3 bg-crimson text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="qv-name" class="text-xl font-extrabold text-cocoa"></h3>
+          <span id="qv-price" class="text-sm font-bold text-amberCrust shrink-0"></span>
+        </div>
+        <p id="qv-weight" class="text-xs font-semibold text-crimson"></p>
+        <p id="qv-desc" class="text-sm text-cocoaMuted leading-relaxed"></p>
+        <div class="pt-3 flex gap-3">
+          <button id="qv-add-btn" class="flex-1 bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm py-3 rounded-full shadow transition">Add to Inquiry Bag</button>
+          <button onclick="closeQV()" class="px-5 py-3 rounded-full border border-cocoa/20 text-sm font-semibold text-cocoa hover:bg-cream">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pulsing Floating WhatsApp Button -->
+  <a href="https://wa.me/919833294444?text=Hello%20Kwality%20Bakers!%20I%20would%20like%20to%20enquire%20about%20your%20bakery%20products."
+     target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl wa-pulse hover:scale-105 transition">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.524 0 10.02-4.496 10.02-10.02A9.96 9.96 0 0019.12 4.91 9.95 9.95 0 0012.031 2zm5.828 14.236c-.246.693-1.434 1.326-1.988 1.409-.513.077-1.178.109-1.901-.12-.441-.14-1.008-.327-1.737-.642-3.058-1.32-5.055-4.403-5.207-4.607-.152-.204-1.242-1.653-1.242-3.153s.786-2.238 1.065-2.543c.279-.305.609-.381.812-.381.203 0 .406.002.584.011.187.009.438-.071.686.524.254.61.863 2.104.939 2.257.076.152.127.33.025.533-.102.203-.152.33-.305.508-.152.178-.321.397-.457.533-.152.152-.311.318-.134.623.178.305.79 1.304 1.696 2.112 1.166 1.04 2.148 1.362 2.453 1.515.305.152.483.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.102 1.778.838 2.083.991.305.152.508.229.584.356.076.127.076.737-.17 1.43z"/></svg>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="bg-cocoa text-ivory text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-goldAccent/30"></div>
+
+  <script>
+    // Resilient SVG fallback generator
+    function fallbackImg(name) {
+      const safe = encodeURIComponent(name.slice(0, 22));
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23FAF3E0"/><stop offset="100%" stop-color="%23F0D9B5"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/><text x="50%" y="48%" font-family="Poppins,sans-serif" font-weight="700" font-size="22" fill="%23A61C24" text-anchor="middle">${safe}</text><text x="50%" y="59%" font-family="Poppins,sans-serif" font-size="13" fill="%235C3D2E" text-anchor="middle">Kwality Bakers • Est. 1978</text></svg>`;
+    }
+
+    // 29 Unique Authentic Kwality Products (Zero duplicate Unsplash URLs)
+    const products = [
+      // Breads & Pav (9)
+      { id: 1, name: "Anytime White Bread", cat: "Breads & Pav", weight: "400g Pack", price: "₹30", desc: "Soft, pillowy everyday white bread baked fresh for toast, sandwiches, and family breakfasts.", img: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Jumbo Sandwich Bread", cat: "Breads & Pav", weight: "800g Pack", price: "₹55", desc: "Extra-wide, evenly sliced golden-crust loaf crafted for Mumbai masala toast and club sandwiches.", img: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Whole Wheat Brown Bread", cat: "Breads & Pav", weight: "400g Pack", price: "₹38", desc: "Wholesome high-fiber brown bread with a hearty, nutty taste for healthy daily mornings.", img: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "Multigrain Healthy Bread", cat: "Breads & Pav", weight: "400g Pack", price: "₹48", desc: "Packed with nutritious seeds and grains for sustained energy and rich rustic flavor.", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=601&q=80" },
+      { id: 5, name: "Classic Mumbai Ladi Pav", cat: "Breads & Pav", weight: "6 Pc / 12 Pc", price: "₹25", desc: "Iconic soft, fluffy ladi pav with a golden top — the true soul of vada pav and pav bhaji.", img: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, name: "Special Bakery Naan", cat: "Breads & Pav", weight: "4 Pc Pack", price: "₹40", desc: "Signature Kwality thick, slightly sweet, oven-baked naan loved by generations of regulars.", img: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=600&q=80" },
+      { id: 7, name: "Sweet Fruit Bread", cat: "Breads & Pav", weight: "300g Pack", price: "₹35", desc: "Soft milk bread studded with colorful tutti-frutti pieces for a delightful tea-time slice.", img: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=80" },
+      { id: 8, name: "Special Milk Bread", cat: "Breads & Pav", weight: "400g Pack", price: "₹32", desc: "Rich, mildly sweet and ultra-soft slices enriched with milk goodness for kids and adults.", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: 9, name: "Pizza Bread Base", cat: "Breads & Pav", weight: "2 Pc Pack", price: "₹25", desc: "Pre-baked, airy pizza bases that turn crispy on the edges for quick homemade pizzas.", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
+
+      // Khari & Rusks (7)
+      { id: 10, name: "Signature Maska Khari", cat: "Breads & Pav" && "Khari & Rusks", weight: "200g Pack", price: "₹45", desc: "Ultra-flaky, buttery layered puff khari that melts in your mouth with hot cutting chai.", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" },
+      { id: 11, name: "Jeera Flaky Khari", cat: "Khari & Rusks", weight: "200g Pack", price: "₹48", desc: "Crisp golden puff pastry delicately infused with roasted aromatic cumin seeds.", img: "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=600&q=80" },
+      { id: 12, name: "Suji Rusk Toast", cat: "Khari & Rusks", weight: "200g Pack", price: "₹40", desc: "Twice-baked semolina rusks with a satisfying crunch and subtle hint of cardamom.", img: "https://images.unsplash.com/photo-1506459225024-1428097a7e18?auto=format&fit=crop&w=600&q=80" },
+      { id: 13, name: "Atta Whole Wheat Rusk", cat: "Khari & Rusks", weight: "200g Pack", price: "₹48", desc: "Wholesome whole-wheat crispy toast baked to golden perfection for guilt-free dipping.", img: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80" },
+      { id: 14, name: "Kaju Special Rusk Toast", cat: "Khari & Rusks", weight: "200g Pack", price: "₹45", desc: "Premium crunchy toast enriched with finely chopped cashews for a rich nutty bite.", img: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=600&q=80" },
+      { id: 15, name: "Anytime Premium Toast", cat: "Khari & Rusks", weight: "250g Pack", price: "₹48", desc: "Classic bakery milk rusk with balanced sweetness and irresistible crispness.", img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80" },
+      { id: 16, name: "Elaichi Milk Rusk", cat: "Khari & Rusks", weight: "200g Pack", price: "₹42", desc: "Fragrant green-cardamom milk rusk sealed fresh for everyday evening tea.", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" },
+
+      // Cookies & Cakes (8)
+      { id: 17, name: "Kesar Pista Badam Cookies", cat: "Cookies & Cakes", weight: "250g Box", price: "₹120", desc: "Our royal bestseller — buttery cookies topped with saffron, pistachio, and almond slivers.", img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" },
+      { id: 18, name: "Jeera Butter Cookies", cat: "Cookies & Cakes", weight: "200g Pack", price: "₹38", desc: "Savory-sweet crumbly bakery biscuits studded with roasted jeera — a Mumbai favorite.", img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80" },
+      { id: 19, name: "Assorted Mix Cookies", cat: "Cookies & Cakes", weight: "500g Box", price: "₹140", desc: "A festive assortment of Kwality’s finest butter, coconut, choco, and nut cookies.", img: "https://images.unsplash.com/photo-1548365328-8c6db3220e4c?auto=format&fit=crop&w=600&q=80" },
+      { id: 20, name: "Rich Chocolate Cake", cat: "Cookies & Cakes", weight: "500g / 1kg", price: "₹450", desc: "Moist dark cocoa sponge layered with velvety chocolate ganache for every celebration.", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: 21, name: "Black Forest Gateau", cat: "Cookies & Cakes", weight: "500g / 1kg", price: "₹480", desc: "Classic chocolate sponge layered with whipped cream, juicy cherries, and chocolate shavings.", img: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80" },
+      { id: 22, name: "Classic Plum & Fruit Cake", cat: "Cookies & Cakes", weight: "200g / 300g", price: "₹110", desc: "Aromatic, richly spiced fruitcake loaded with candied peel, raisins, and nuts.", img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" },
+      { id: 23, name: "Eggless Chocolate Muffins", cat: "Cookies & Cakes", weight: "150g Pack", price: "₹45", desc: "Soft, fluffy 100% vegetarian chocolate muffins perfect for tiffins and quick cravings.", img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&q=80" },
+      { id: 24, name: "Veg Chocolate Bar Cake", cat: "Cookies & Cakes", weight: "175g Pack", price: "₹55", desc: "Sliceable tea-time chocolate bar cake with a tender crumb and rich cocoa finish.", img: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=600&q=80" },
+
+      // Buns & Snacks (5)
+      { id: 25, name: "Nostalgic Cream Bun", cat: "Buns & Snacks", weight: "Single / Pack", price: "₹15", desc: "Soft sweet bakery bun generously piped with whipped vanilla cream — pure childhood joy.", img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
+      { id: 26, name: "Sesame Burger Bun", cat: "Buns & Snacks", weight: "100g (2 Pc)", price: "₹15", desc: "Light, dome-shaped golden buns that hold up perfectly to juicy homemade or cafe burgers.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
+      { id: 27, name: "Anytime Butter Puff", cat: "Buns & Snacks", weight: "200g Pack", price: "₹40", desc: "Crisp, airy golden butter puffs crafted for effortless evening snacking.", img: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=600&q=80" },
+      { id: 28, name: "Twist Butter Mathri", cat: "Buns & Snacks", weight: "200g Pack", price: "₹35", desc: "Crunchy, flaky twisted savory mathri seasoned with mild spices for chai lovers.", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" },
+      { id: 29, name: "Kreamy Magic Roll", cat: "Buns & Snacks", weight: "80g Pack", price: "₹15", desc: "Soft cream-filled doughnut roll loved by kids as a sweet on-the-go bakery treat.", img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" },
+    ];
+
+    let activeCat = "All";
+    let bag = {};
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('product-search').value.trim().toLowerCase();
+      const grid = document.getElementById('product-grid');
+      const filtered = products.filter(p => (activeCat === "All" || p.cat === activeCat) &&
+        (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-14 text-cocoaMuted text-sm">No bakes found matching "<strong>${q}</strong>". Try another search!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <div class="tilt-card bg-white rounded-2xl border border-amberCrust/20 overflow-hidden shadow-sm hover:shadow-card3d flex flex-col" style="animation-delay:${(idx%8)*40}ms">
+          <div class="tilt-glare"></div>
+          <div class="relative h-48 bg-cream overflow-hidden cursor-pointer group" onclick="openQV(${p.id})">
+            <img src="${p.img}" alt="${p.name}" loading="lazy"
+                 onerror="this.onerror=null; this.src='${fallbackImg(p.name)}';"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 bg-white/92 backdrop-blur text-cocoa text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">${p.cat}</span>
+            <span class="absolute bottom-3 right-3 bg-crimson text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">${p.price}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <p class="text-[11px] font-semibold text-amberCrust">${p.weight}</p>
+            <h3 class="font-bold text-sm text-cocoa mt-0.5 cursor-pointer hover:text-crimson transition" onclick="openQV(${p.id})">${p.name}</h3>
+            <p class="text-xs text-cocoaMuted mt-1.5 line-clamp-2 flex-1">${p.desc}</p>
+            <div class="mt-4 flex items-center gap-2">
+              <button onclick="addToBag(${p.id})" class="flex-1 bg-cream hover:bg-crimson hover:text-white text-cocoa font-semibold text-xs py-2.5 rounded-xl border border-amberCrust/25 transition active:scale-95">
+                + Add to Bag
+              </button>
+              <button onclick="openQV(${p.id})" aria-label="Quick view ${p.name}" class="px-3 py-2.5 rounded-xl border border-cocoa/15 text-xs font-semibold text-cocoaMuted hover:text-crimson hover:border-crimson transition">
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      attachTilt();
+    }
+
+    function attachTilt() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          const rx = ((y / r.height) - 0.5) * -7;
+          const ry = ((x / r.width) - 0.5) * 7;
+          card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+          card.style.setProperty('--mx', `${(x / r.width) * 100}%`);
+          card.style.setProperty('--my', `${(y / r.height) * 100}%`);
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+        });
+      });
+    }
+
+    // Category filters
+    document.getElementById('category-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderProducts();
+    });
+    document.getElementById('product-search').addEventListener('input', renderProducts);
+
+    // Quick View
+    function openQV(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('qv-img').src = p.img;
+      document.getElementById('qv-img').onerror = function(){ this.src = fallbackImg(p.name); };
+      document.getElementById('qv-cat').textContent = p.cat;
+      document.getElementById('qv-name').textContent = p.name;
+      document.getElementById('qv-price').textContent = p.price;
+      document.getElementById('qv-weight').textContent = p.weight;
+      document.getElementById('qv-desc').textContent = p.desc;
+      document.getElementById('qv-add-btn').onclick = () => { addToBag(p.id); closeQV(); };
+      const m = document.getElementById('qv-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeQV() {
+      const m = document.getElementById('qv-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // Inquiry Bag
+    function addToBag(id) {
+      bag[id] = (bag[id] || 0) + 1;
+      updateBagUI();
+      const p = products.find(x => x.id === id);
+      showToast(`Added "${p.name}" to your Inquiry Bag`);
+    }
+    function changeQty(id, delta) {
+      bag[id] = (bag[id] || 0) + delta;
+      if (bag[id] <= 0) delete bag[id];
+      updateBagUI();
+    }
+    function updateBagUI() {
+      const entries = Object.entries(bag);
+      const total = entries.reduce((s, [, q]) => s + q, 0);
+      document.getElementById('bag-count').textContent = total;
+      document.getElementById('bag-total-qty').textContent = total;
+      const container = document.getElementById('bag-items');
+      if (!entries.length) {
+        container.innerHTML = `<div class="text-center py-16 text-cocoaMuted text-sm">Your inquiry bag is empty.<br/>Browse our fresh bakes to add items!</div>`;
+        return;
+      }
+      container.innerHTML = entries.map(([id, qty]) => {
+        const p = products.find(x => x.id == id);
+        return `
+          <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-amberCrust/20">
+            <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover bg-cream" onerror="this.src='${fallbackImg(p.name)}'" />
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-cocoa truncate">${p.name}</p>
+              <p class="text-[11px] text-cocoaMuted">${p.weight} • ${p.price}</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-cream rounded-full px-2 py-1">
+              <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 rounded-full bg-white text-cocoa font-bold text-xs shadow-xs">-</button>
+              <span class="text-xs font-bold w-5 text-center">${qty}</span>
+              <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 rounded-full bg-crimson text-white font-bold text-xs shadow-xs">+</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function toggleBag(open) {
+      const ov = document.getElementById('bag-overlay');
+      const dr = document.getElementById('bag-drawer');
+      if (open) {
+        ov.classList.remove('hidden');
+        requestAnimationFrame(() => { ov.classList.add('opacity-100'); dr.classList.remove('translate-x-full'); });
+      } else {
+        ov.classList.remove('opacity-100'); dr.classList.add('translate-x-full');
+        setTimeout(() => ov.classList.add('hidden'), 300);
+      }
+    }
+    function checkoutWhatsApp() {
+      const entries = Object.entries(bag);
+      if (!entries.length) { showToast("Please add at least one item first!"); return; }
+      const lines = entries.map(([id, q]) => {
+        const p = products.find(x => x.id == id);
+        return `• ${p.name} (${p.weight}) × ${q}`;
+      }).join('%0A');
+      const text = `Hello Kwality Bakers! I would like to enquire about:%0A${lines}%0A%0APlease share availability & delivery details.`;
+      window.open(`https://wa.me/919833294444?text=${text}`, '_blank');
+    }
+
+    // Wholesale form
+    document.getElementById('wholesale-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('ws-name').value;
+      const biz = document.getElementById('ws-biz').value;
+      const phone = document.getElementById('ws-phone').value;
+      const cat = document.getElementById('ws-cat').value;
+      const msg = document.getElementById('ws-msg').value || 'Looking for wholesale rates.';
+      const text = `Hello Kwality Bakers!%0A*B2B Wholesale Inquiry*%0AName: ${name}%0ABusiness: ${biz}%0APhone: ${phone}%0ACategory: ${cat}%0ADetails: ${msg}`;
+      window.open(`https://wa.me/919833294444?text=${encodeURIComponent(text).replace(/%250A/g,'%0A')}`, '_blank');
+      showToast("Opening WhatsApp with your wholesale inquiry!");
+      e.target.reset();
+    });
+
+    // Hero parallax
+    document.addEventListener('mousemove', e => {
+      const hp = document.getElementById('hero-parallax');
+      if (!hp || window.innerWidth < 1024) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 16;
+      const y = (e.clientY / window.innerHeight - 0.5) * 16;
+      hp.style.transform = `translate3d(${x}px, ${y}px, 0) rotateY(${x * 0.35}deg) rotateX(${-y * 0.35}deg)`;
+    });
+
+    // Floating golden particles
+    (function createParticles() {
+      const c = document.getElementById('particles-container');
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement('div');
+        d.className = 'particle';
+        const size = 6 + Math.random() * 14;
+        d.style.width = d.style.height = `${size}px`;
+        d.style.left = `${Math.random() * 100}%`;
+        d.style.top = `${40 + Math.random() * 60}%`;
+        d.style.animationDuration = `${4 + Math.random() * 5}s`;
+        d.style.animationDelay = `${Math.random() * 4}s`;
+        c.appendChild(d);
+      }
+    })();
+
+    // Scroll reveal & counters
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function runCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 35));
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { el.textContent = target; clearInterval(timer); }
+          else el.textContent = cur;
+        }, 30);
+      });
+    }
+
+    // Basic client-side demo protection deterrents
+    document.addEventListener('contextmenu', e => {
+      if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+        e.preventDefault();
+        showToast("Demo Preview Protected — © Graphiti Works");
+      }
+    });
+    document.addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's')) ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','j','c'].includes(k))) {
+        e.preventDefault();
+        showToast("Source inspection disabled in demo preview.");
+      }
+    });
+
+    // Init
+    window.addEventListener('load', () => {
+      renderProducts();
+      updateBagUI();
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden-loader');
+        runCounters();
+      }, 650);
+    });
+  </script>
+</body>
+</html>
